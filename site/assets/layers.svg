@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 550" fill="none">
+  <title>Three layers of a record, connected through time</title>
+  <defs>
+    <linearGradient id="ember" x2="0.78" y2="0.94">
+      <stop stop-color="#ff9a55"/>
+      <stop offset=".56" stop-color="#ff6325"/>
+      <stop offset="1" stop-color="#f34108"/>
+    </linearGradient>
+    <linearGradient id="slate" x2="0.8" y2="0.8">
+      <stop stop-color="#797770"/>
+      <stop offset="1" stop-color="#252521"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0.92" y2="0.46">
+      <stop stop-color="#fffdf5"/>
+      <stop offset=".5" stop-color="#fffbf3" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff9ec" stop-opacity=".92"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path stroke="#fff8ed" stroke-width="1.3" d="M26 0H0v26"/>
+      <path stroke="#fff" stroke-width="1.4" d="M2.5 0H0v2.5M23.5 0H26v2.5M0 23.5V26h2.5M26 23.5V26h-2.5"/>
+    </pattern>
+    <pattern id="pins" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
+      <path fill="#161613" d="M0 0h1.5v1.5H0z"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0v4" stroke="#191914" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="bytes" width="32" height="12" patternUnits="userSpaceOnUse">
+      <path stroke="currentColor" stroke-width="4" d="M0 3h8m4 0h3m4 0h10"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="blur" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <path id="plane" d="M310 20 570 150 310 280 50 150Z"/>
+    <path id="side" d="M50 150l260 130v6L50 156Z"/>
+    <g id="texture">
+      <use href="#plane" fill="#fff" filter="url(#grain)"/>
+    </g>
+    <g id="registration" stroke="currentColor" stroke-width="1.2">
+      <path d="M7 13h12m-6-6v12m228-6h12m-6-6v12M7 247h12m-6-6v12m228-6h12m-6-6v12"/>
+    </g>
+    <g id="node">
+      <path d="m-11 0 11-5.5L21-3 9 3Z" fill="#281305" opacity=".19"/>
+      <path d="M-11-5 0 .5 11-5v6L0 6.5-11 1Z" fill="#131310"/>
+      <path d="m-11-5 11-5.5L11-5 0 .5Z" fill="#393834"/>
+    </g>
+    <g id="block" stroke="#211f1a" stroke-width="1.05" stroke-linejoin="round">
+      <path d="M-25 0 0-12.5 52-4 27 9Z" fill="#802a09" stroke="none" opacity=".22"/>
+      <path d="M-25-25 0-37.5 25-25 0-12.5Z" fill="#fffdf5"/>
+      <path d="M-25-25 0-12.5v25L-25 0Z" fill="#eae7df"/>
+      <path d="M25-25 0-12.5v25L25 0Z" fill="#c9c7c1"/>
+      <path d="M25-25 0-12.5v25L25 0Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+  </defs>
+
+  <g stroke="#89877e" stroke-width="1">
+    <path d="M18 54h12m-6-6v12m566-6h12m-6-6v12M18 490h12m-6-6v12m566-6h12m-6-6v12"/>
+    <path d="M50 95v319m520-319v319M310 4v510M18 166 338 6M602 166 282 6M19 356l322 161m260-161L279 517" stroke-dasharray="2 4" opacity=".75"/>
+  </g>
+
+  <!-- The source record. -->
+  <g transform="translate(0 218)">
+    <use href="#plane" transform="translate(0 26)" fill="#554e3a" filter="url(#blur)" opacity=".16"/>
+    <use href="#side" fill="#151513"/>
+    <use href="#side" transform="translate(620 0) scale(-1 1)" fill="#070706"/>
+    <use href="#plane" fill="url(#slate)" stroke="#20201d"/>
+    <use href="#texture" opacity=".35"/>
+    <g transform="matrix(1 .5 -1 .5 310 20)">
+      <path fill="url(#grid)" opacity=".26" d="M0 0h260v260H0z"/>
+      <use href="#registration" color="#fffbef"/>
+      <path d="M26 202h40v38H26zM91 225h62v17H91zM206 70h31v64h-31z" fill="url(#bytes)" color="#f9f8f1" opacity=".78"/>
+      <path d="M52 156v26h52v26h78v-52h26V78h-52M182 208h26v-26h26v-26" stroke="#ff713a" stroke-width="2"/>
+      <path d="M46 176h12v12H46zM98 202h12v12H98zM176 202h12v12h-12zM228 150h12v12h-12zM202 72h12v12h-12z" fill="#ff6225"/>
+    </g>
+  </g>
+  <path d="M180 355V246M232 407V298M310 446V337M388 433V324" stroke="#201f1b" stroke-dasharray="3 4"/>
+  <path d="M206 394V285M284 433V324M440 381V272" stroke="#fa5117" stroke-width="1.7"/>
+
+  <!-- The agent's interpretation. -->
+  <g transform="translate(0 109)">
+    <use href="#side" fill="#e7e5dc" stroke="#302e26"/>
+    <use href="#side" transform="translate(620 0) scale(-1 1)" fill="#b9b7ae" stroke="#302e26"/>
+    <use href="#plane" fill="url(#paper)" stroke="#302e26"/>
+    <g transform="matrix(1 .5 -1 .5 310 20)">
+      <path d="M0 0h260v260H0z" fill="url(#pins)" opacity=".65"/>
+      <use href="#registration" color="#201e1a"/>
+      <path d="M52 156v26h52v26h78v-52h26V78h-52M182 208h26v-26h26v-26" stroke="#35332d" stroke-width="1.5"/>
+      <path d="M26 219h45m-45 7h22m4 0h22m-48 7h38m-38 7h17m10 0h6M217 26v35m6-35v18m0 6v25m7-49v45m7-45v15" stroke="#36352d" stroke-width="3.6"/>
+      <path d="M46 176h12v12H46zM98 202h12v12H98zM176 202h12v12h-12zM228 150h12v12h-12zM202 72h12v12h-12z" fill="#fb5318"/>
+    </g>
+    <use href="#node" x="232" y="189"/>
+    <use href="#node" x="388" y="215"/>
+  </g>
+  <path d="M154 259V150M232 298V189M310 337V228M388 324V189M466 259V150" stroke="#201f1b" stroke-dasharray="3 4"/>
+  <path d="M180 246V137M206 285V176M284 324V215M440 272V163" stroke="#fa5117" stroke-width="1.7"/>
+
+  <!-- A correction adds a new layer without erasing the earlier ones. -->
+  <use href="#side" fill="#f34509" stroke="#ba3003"/>
+  <use href="#side" transform="translate(620 0) scale(-1 1)" fill="#c93305" stroke="#ab2a00"/>
+  <use href="#plane" fill="url(#ember)" stroke="#f24c10"/>
+  <use href="#texture" opacity=".38" style="mix-blend-mode:overlay"/>
+  <g transform="matrix(1 .5 -1 .5 310 20)">
+    <path d="M0 0h260v260H0z" fill="url(#grid)" opacity=".58"/>
+    <use href="#registration" color="#391607"/>
+    <path d="M0 0h260v260H0z" stroke="#ffcc97" stroke-width="1.4"/>
+    <path d="M26 218h47v22H26zM210 25h26v37h-26z" fill="url(#pins)" opacity=".7"/>
+    <path d="M52 208v-78h78v78h78V52h-78v78h78M52 130V52h52" stroke="#271b15" stroke-width="1.65"/>
+    <path d="M26 162v-58h52M104 235h78M156 79h26v26m-78 52H78v26h26zM182 182h-26v-26h26z" stroke="#fff6d6" stroke-width="1.5"/>
+    <path d="M223 101h13m-13 7h5m-5 7h13m-13 7h9m-9 7h13" stroke="#52200f" stroke-width="2.8"/>
+  </g>
+  <use href="#node" x="154" y="150"/>
+  <use href="#node" x="232" y="111"/>
+  <use href="#node" x="362" y="98"/>
+  <use href="#node" x="388" y="111"/>
+  <use href="#node" x="388" y="189"/>
+  <use href="#node" x="310" y="228"/>
+  <use href="#block" transform="translate(232 189) scale(.58)"/>
+  <use href="#block" transform="translate(466 150) scale(.58)"/>
+  <use href="#block" transform="translate(310 150) scale(1.16)"/>
+</svg>

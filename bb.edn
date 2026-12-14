@@ -16,6 +16,13 @@
             :extra-paths ["examples/store"]
             :requires ([store-demo])
             :task (apply store-demo/-main *command-line-args*)}
+  site {:doc "Build the static website in site/_site"
+        :requires ([babashka.fs :as fs])
+        :task (do (fs/create-dirs "site/_site")
+                  (doseq [file ["index.html" "404.html" "CNAME"]]
+                    (fs/copy (fs/path "site" file) "site/_site" {:replace-existing true}))
+                  (fs/copy-tree "site/assets" "site/_site/assets" {:replace-existing true})
+                  (println "Built site/_site/index.html"))}
   test {:doc "Run the test suite"
         :extra-paths ["test"]
         :requires ([clojure.test :as t] [oml.store-test] [oml.serve-test])

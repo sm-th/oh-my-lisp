@@ -1,10 +1,16 @@
 # OML
 
-An object memory layer for agents. A store is a directory of plain files
-kept in Git: EDN maps are objects, Markdown files are notes. Agents read and
-append with Clojure code, evaluated in a sandbox, through one MCP tool,
-`eval`. Nothing is edited in place: a correction is a new object that
-replaces the old one, and the old one stays in the history.
+Executable memory for AI agents. An OML store is a directory of plain
+files: EDN maps are objects, Markdown files are notes. Agents read and write
+it with Clojure, evaluated in a sandbox, through one MCP tool, `eval`. Types,
+their checks and saved queries are objects too, so agents extend the data
+model and change how the store behaves while it runs, with no new server
+release. Nothing is edited in place: a correction is a new object that
+replaces the old one, and the old one stays in the history. In a store
+shared by several agents, each write is a Git commit by the agent that made
+it.
+
+Site: <https://oml.sh>
 
 Status: a working prototype for one machine. It is not a security boundary:
 an agent that can read the store's files directly can read every group.
@@ -123,4 +129,8 @@ older version stay as written. See `src/oml/types.clj`.
 ```sh
 bb test       # store and service tests, including the demo below
 bb oml:demo   # a synthetic correction case, expected against actual
+bb site       # build the static website in site/_site
 ```
+
+Open `site/_site/index.html` directly to preview the site. The build uses
+local files only and does not read a store or publish anything.

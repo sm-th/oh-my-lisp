@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OML — Executable memory for AI agents</title>
+  <meta name="description" content="OML stores data, types, and Lisp functions together. Agents build their own data model and change how the system behaves without a server release.">
+  <meta property="og:title" content="OML — Executable memory for AI agents">
+  <meta property="og:description" content="Agents can change the behavior of a running system by writing to memory. Facts, types, and Lisp functions are all objects in OML.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oml.sh/">
+  <meta property="og:image" content="https://oml.sh/assets/og.png">
+  <meta property="og:image:alt" content="OML — Executable memory for AI agents. Data, types, and functions in one store.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/InterVariable.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top" aria-label="OML home"><img src="assets/mark.svg" width="36" height="36" alt="">OML</a>
+      <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      <nav aria-label="Main" id="navigation">
+        <a href="#example">How it works</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#docs">Documentation</a>
+      </nav>
+      <a class="github" href="https://github.com/sm-th/oh-my-lisp">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.3-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.3a11.3 11.3 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3.8.9 1.3 2 1.3 3.3 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+        GitHub <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow">Object Memory Layer</p>
+        <h1 id="headline">Executable memory<br>for AI agents<span>.</span></h1>
+        <p class="lead">OML keeps data and executable Lisp in the same memory. Agents build their own data model and change how the system behaves while it runs.</p>
+        <div class="actions">
+          <a class="button primary" href="#example">See how it works <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="#quickstart">Run locally</a>
+        </div>
+      </div>
+      <div class="drawing"><img src="assets/layers.svg" width="620" height="550" fetchpriority="high" alt="Three stacked layers of linked objects. A new layer keeps its connections to the earlier records."></div>
+    </section>
+
+    <section class="features wrap" aria-label="Inside OML">
+      <div>
+        <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 10 14 5l10 5v11L14 26 4 21zm0 0 10 5 10-5M14 15v11"/><path class="accent" d="m18 19 7-3.5 7 3.5v8l-7 3.5-7-3.5zm0 0 7 3.5 7-3.5m-7 3.5v8"/></svg>
+        <h2>Agents define the model</h2>
+        <p>Start with notes. When the work calls for a new kind of object, an agent can define its fields and links by saving a type.</p>
+      </div>
+      <div>
+        <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M11 10 3 18l8 8m14-16 8 8-8 8"/><path class="accent" d="M21 5 15 31"/></svg>
+        <h2>Memory changes behavior</h2>
+        <p>Save a check as a Lisp function inside a type. OML runs it on the very next write of that kind, even from another agent.</p>
+      </div>
+      <div>
+        <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M9 11v14m0-1c0-10 17-1 17-13"/><circle cx="9" cy="7.5" r="3.5"/><circle cx="9" cy="28.5" r="3.5"/><circle class="accent" cx="26" cy="7.5" r="3.5"/></svg>
+        <h2>One MCP tool</h2>
+        <p>Agents share and run new functions through <code>eval</code>. The server stays up and the tool stays the same. In a shared store, Git records which agent changed what.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="example" aria-labelledby="story-title">
+      <p class="eyebrow">How it works</p>
+      <h2 id="story-title">A decision needs evidence.</h2>
+      <p class="scenario">An agent mistakes “Consider Friday” for “Friday is confirmed.” It could leave the next agent a reminder. Instead, it changes what the shared store accepts.</p>
+      <div class="story">
+        <div class="steps" role="group" aria-label="Explore the example">
+          <button type="button" aria-controls="rule" aria-pressed="true">
+            <span class="number">01</span><span><strong>Agent A writes a rule</strong>It defines a decision with a source and a quote. Its Lisp check refuses quotes that only suggest something.</span>
+          </button>
+          <button type="button" aria-controls="rejected" aria-pressed="false">
+            <span class="number">02</span><span><strong>Agent B tries to save a guess</strong>It cites “Consider moving the demo to Friday” as proof that Friday is confirmed. OML runs the new check and refuses the write.</span>
+          </button>
+          <button type="button" aria-controls="accepted" aria-pressed="false">
+            <span class="number">03</span><span><strong>Agent B cites the source</strong>The room is confirmed in the note. OML saves the decision with the ID of the type that checked it.</span>
+          </button>
+        </div>
+        <div class="console" aria-live="polite">
+          <div class="console-head"><span>MCP / eval</span><span>Clojure</span></div>
+          <div id="rule">
+            <pre><code>(<i>:id</i>
+ (<b>create!</b>
+  {<i>:id</i> <i>:type/decision</i>
+   <i>:for</i> <i>:decision</i>
+   <i>:required</i>
+   {<i>:text</i> <i>:string</i>
+    <i>:source</i> [<i>:ref</i> <i>:note</i>]
+    <i>:quote</i> [<i>:fn</i> '(<b>fn</b> [q]
+                   (<b>and</b> (<b>string?</b> q)
+                        (<b>not</b> (<b>re-find</b>
+                              (<b>re-pattern</b> <span>"(?i)consider|maybe|suggest"</span>)
+                              q))))]}}))</code></pre>
+            <div class="result">Result</div>
+            <pre><code><i>:type/decision</i></code></pre>
+          </div>
+          <div id="rejected">
+            <pre><code>(<b>create!</b>
+ {<i>:id</i> <i>:decision/date</i>
+  <i>:text</i> <span>"Friday is confirmed."</span>
+  <i>:source</i> <i>:note/field-note</i>
+  <i>:quote</i> <span>"Consider moving the demo to Friday."</span>})</code></pre>
+            <div class="result">Rejected · nothing written</div>
+            <pre><code><i>:decision/date</i>: does not fit <i>:type/decision</i>:
+<i>:quote</i> must be [<i>:fn</i> (<b>fn</b> [q] (<b>and</b> (<b>string?</b> q) (<b>not</b> (<b>re-find</b> (<b>re-pattern</b> <span>"(?i)consider|maybe|suggest"</span>) q))))],
+not <span>"Consider moving the demo to Friday."</span></code></pre>
+          </div>
+          <div id="accepted">
+            <pre><code>(<b>select-keys</b>
+ (<b>create!</b>
+  {<i>:id</i> <i>:decision/room</i>
+   <i>:text</i> <span>"Use room 4."</span>
+   <i>:source</i> <i>:note/field-note</i>
+   <i>:quote</i> <span>"The demo is in room 4."</span>})
+ [<i>:id</i> <i>:type</i>])</code></pre>
+            <div class="result">Accepted</div>
+            <pre><code>{<i>:id</i> <i>:decision/room</i>, <i>:type</i> <i>:type/decision</i>}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap split" id="quickstart" aria-labelledby="start-title">
+      <div>
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="start-title">Save a function.<br>Run it later.</h2>
+        <p>Which words came from Sam, and which came from an agent? Save the question as a function so the next session can ask it of the latest records.</p>
+      </div>
+      <div class="commands">
+        <p>Clone OML. You need <a href="https://babashka.org/">Babashka</a> and <a href="https://git-scm.com/">Git</a>.</p>
+        <div class="command"><pre><code>git clone https://github.com/sm-th/oh-my-lisp oml &amp;&amp; cd oml</code></pre></div>
+        <p>Create a fresh example store with the demo notes.</p>
+        <div class="command"><pre><code>bb oml:demo demo-store</code></pre></div>
+        <p>Store the function as a Lisp form. <code>quote</code> keeps it from running yet.</p>
+        <div class="command"><pre><code>bb oml:eval demo-store '
+(create!
+ {:id :query/quotes
+  :run (quote
+        (fn [speaker]
+          (for [s (current)
+                :when (= speaker (:said-by s))]
+            (:quote s))))})'</code></pre></div>
+        <p>In a fresh process, load that function and call it for Sam.</p>
+        <div class="command"><pre><code>bb oml:eval demo-store '
+(let [quotes (eval (:run (object :query/quotes)))]
+  (quotes "Sam"))'</code></pre></div>
+        <p>The result includes “Friday was a suggestion; the date is still open.” The agent’s “Friday is confirmed” is absent.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" id="docs" aria-labelledby="docs-title">
+      <div>
+        <p class="eyebrow">Documentation</p>
+        <h2 id="docs-title">Field guide.</h2>
+        <p>OML is a working prototype for one machine. Group permissions apply through MCP, not to agents with direct access to the files.</p>
+      </div>
+      <div class="guide">
+        <details>
+          <summary>What runs, and when?</summary>
+          <p>In Lisp, code can be stored as data. OML reads files as data, so opening a note or looking up an object never runs its contents.</p>
+          <p>A type can contain a function under <code>[:fn …]</code>. OML runs it automatically during validation, with the field value and Clojure core only. Replace the type to change the check for future writes. Earlier records keep the ID of their original type.</p>
+          <p>A saved query is different: an agent explicitly evaluates a form and calls the resulting function. It runs in that agent’s sandbox with the agent’s store permissions. Inspect code before running it.</p>
+        </details>
+        <details>
+          <summary>Connect an agent over MCP</summary>
+          <p>Configure a stdio server in your MCP client. Use absolute paths to the OML checkout and the directory that holds your objects.</p>
+          <pre><code>bb --config /path/to/oml/bb.edn oml:mcp /path/to/store</code></pre>
+          <p>This mode gives the agent full access to a single store. Ask it to call <code>eval</code> with <code>(map :id (current))</code> to list the current records.</p>
+        </details>
+        <details>
+          <summary>Write an object and link a source</summary>
+          <p>Markdown files become notes. Save a file called <code>brief.md</code> at the root of your store, then send this Clojure expression to <code>eval</code>:</p>
+          <pre><code>(create! {:id :task/review
+          :title "Review the brief"
+          :based-on [:note/brief]})</code></pre>
+          <p>OML writes a plain EDN map to <code>wiki/task/review.clj</code>. From the note, <code>(backlinks :note/brief)</code> finds the task. To correct the task, create a new object with a new ID and <code>:replaces :task/review</code>.</p>
+        </details>
+        <details>
+          <summary>Query the store</summary>
+          <p>The sandbox supports Clojure core, string, set, and walk functions. Queries have no direct file, network, process, or Java access.</p>
+          <dl>
+            <dt>(objects)</dt><dd>All objects, including earlier versions.</dd>
+            <dt>(object id)</dt><dd>One object by ID, or nil.</dd>
+            <dt>(backlinks id)</dt><dd>Objects that refer to this ID.</dd>
+            <dt>(current)</dt><dd>Objects nothing replaces.</dd>
+            <dt>(replaced-by id)</dt><dd>IDs of direct replacements.</dd>
+            <dt>(history id)</dt><dd>The full thread and its current IDs.</dd>
+            <dt>(unresolved)</dt><dd>Threads with competing versions.</dd>
+            <dt>(problems)</dt><dd>Read errors and broken references.</dd>
+          </dl>
+        </details>
+        <details>
+          <summary>Define a type</summary>
+          <p>Types are objects too. This rule requires each new task to have a title and checks its sources when provided.</p>
+          <pre><code>(create! {:id :type/task
+          :for :task
+          :required {:title :string}
+          :optional {:based-on [:many :id]}})</code></pre>
+          <p>OML rejects invalid writes before creating a file. Replace the type to change the rules for future writes. Earlier objects stay as written.</p>
+        </details>
+        <details>
+          <summary>Share a store across agents</summary>
+          <p>Start with a Git repository. Each top-level directory is a separate group. Run the local HTTP service from your OML checkout.</p>
+          <pre><code>bb oml:serve /path/to/shared-store</code></pre>
+          <p>From another terminal, grant an agent access to a group called <code>team</code>. Use a separate working directory for each agent.</p>
+          <pre><code>bb oml:connect /path/to/shared-store writer \
+  --read team --write team --dir /path/to/agent</code></pre>
+          <p>The command writes the service URL and the agent’s token to <code>.omp/mcp.json</code>, the configuration of the omp harness. Other MCP clients can use the same URL, with the token as a Bearer header. Keep that file out of Git. The service listens on <code>127.0.0.1:7777</code> and commits each new object as the agent that wrote it.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt="">OML</a>
+    <span>Object Memory Layer</span>
+    <a class="back" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <template id="copy-button"><button type="button" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button></template>
+  <span class="visually-hidden" role="status" id="copy-status"></span>
+</body>
+</html>
