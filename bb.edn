@@ -1,0 +1,23 @@
+{:paths ["src"]
+ :tasks
+ {oml:eval {:doc "Evaluate Lisp against a store in a fresh process: bb oml:eval ROOT '(map :id (current))'"
+            :requires ([oml.query])
+            :task (apply oml.query/-main *command-line-args*)}
+  oml:mcp {:doc "Serve a store as the MCP tool eval on stdio: bb oml:mcp ROOT"
+           :requires ([oml.mcp])
+           :task (apply oml.mcp/-main *command-line-args*)}
+  oml:serve {:doc "Serve a store of groups to many agents over HTTP MCP: bb oml:serve ROOT [PORT]"
+             :requires ([oml.serve])
+             :task (apply oml.serve/-main *command-line-args*)}
+  oml:connect {:doc "Connect an agent to a served store, from its directory: bb oml:connect STORE NAME --read G,.. --write G,.."
+               :requires ([oml.serve])
+               :task (apply oml.serve/connect-main *command-line-args*)}
+  oml:demo {:doc "Run the synthetic correction case; print expected and actual: bb oml:demo [ROOT]"
+            :extra-paths ["examples/store"]
+            :requires ([store-demo])
+            :task (apply store-demo/-main *command-line-args*)}
+  test {:doc "Run the test suite"
+        :extra-paths ["test"]
+        :requires ([clojure.test :as t] [oml.store-test] [oml.serve-test])
+        :task (let [{:keys [fail error]} (t/run-tests 'oml.store-test 'oml.serve-test)]
+                (System/exit (if (zero? (+ fail error)) 0 1)))}}}

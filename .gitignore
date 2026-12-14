@@ -1,0 +1,5 @@
+.omp/
+.cpcache/
+.direnv/
+.env
+notes/
