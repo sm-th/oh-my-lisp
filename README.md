@@ -134,3 +134,7 @@ bb site       # build the static website in site/_site
 
 Open `site/_site/index.html` directly to preview the site. The build uses
 local files only and does not read a store or publish anything.
+
+## License
+
+Apache License 2.0; see `LICENSE` and `NOTICE`.
